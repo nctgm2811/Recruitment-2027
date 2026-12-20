@@ -117,6 +117,8 @@ sa(b'> ',payload+p64(canary)+p64(stack_leak-56)+p64(leave))
 
 ia()
 ```
+## Flag
+KCSC{https://youtu.be/vpRi8S6uXAg?si=D4W2DF63QkaIVSWo}
 ## Kiến thức học hỏi được từ bài
 Bài rèn cho em khả năng quan sát khi debug và tư duy xử lý tình huống
 - Về khả năng quan sát thì nếu không chú ý kĩ thì sau khi leak canary xong em cũng không biết phải làm như nào để get shell vì lúc này vẫn chưa leak được libc.
