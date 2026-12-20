@@ -35,23 +35,30 @@ __int64 gift()
 - Bài cho phép chúng ta read vào buf 0x40 byte trong khi buf chỉ có 24 byte
 ## How to solve
 Đây là cơ chế bảo mật của bài 
-![alt text](image.png)
+<img width="1181" height="284" alt="image" src="https://github.com/user-attachments/assets/2faac257-72b2-4675-8170-c9f25b3d0413" />
+
 Ta thấy bài có canary nên đầu tiên ta phải leak canary trước.Nhìn vào stack frame ta dễ dàng thấy được canary nằm ngay bên dưới buf và đặc điểm của canary là có byte đầu null
-![alt text](image-1.png)
+<img width="782" height="26" alt="image" src="https://github.com/user-attachments/assets/81f1100c-e8c3-41b3-87c4-5df4a6f8d5cf" />
+
 Ta còn có chơ chế của hàm puts là in đến khi nào gặp byte null mới ngừng, vậy chỉ cần ta đè cái byte null đầu tiên của canary là ta có thể leak rồi
 
-![alt text](image-2.png)
+<img width="447" height="68" alt="image" src="https://github.com/user-attachments/assets/58a7f6ce-19ce-4a47-85c4-c8850def5d14" />
+
 
 Ta lại vô tình leak được thêm stack nữa vì stack sẽ ngược với canary là có 2 byte null nhưng lại nằm ở cuối mà chúng lại nằm liền kề nhau nên ta leak được stack luôn
-![alt text](image-3.png)
+
+<img width="439" height="64" alt="image" src="https://github.com/user-attachments/assets/e846c31e-0f06-4428-a274-d005111757f7" />
+
 
 Sau khi leak được canary và stack thì ta tới với lần nhập tiếp theo và cũng là lần nhập cuối trong loop, tuy nhiên ta lại chưa có libc hay gì hết nên không thể get shell.Vậy ta phải làm cách nào đó để chương trình tiếp tục cho ta nhập
 - Thì nếu ta để ý kĩ sẽ thấy được saved rip là một địa chỉ binary và còn là của hàm main, mà một địa chỉ binary thì sẽ có 1.5 byte LSB luôn cố định
 - Điều đó có nghĩa là nếu ta thay đổi 1 byte cuối cho nó thành lệnh call hàm gift là ta có thể tiếp tục nhập rồi
 
-![alt text](image-5.png)
+<img width="1272" height="59" alt="image" src="https://github.com/user-attachments/assets/3db473cb-d7c9-4428-8fe1-f7b4ff308dd3" />
+
 Giờ ta cần phải leak libc thì chỉ cần debug là ta sẽ thấy bên dưới saved rip 16 byte là một cái `libc_start_call_main` mà bài lại cho ta nhập tận 64 byte; vậy là ta có thể dễ dàng leak được libc và tìm ropchain rồi
-![alt text](image-6.png)
+<img width="1950" height="374" alt="image" src="https://github.com/user-attachments/assets/1672b6f4-1e4c-413e-bbc5-7b8962e13fd7" />
+
 Sau leak libc và tìm ropchain thì ta sẽ nhập thẳng vào saved rip luôn; tuy nhiên với bài này nếu làm vậy thì đúng là vừa đủ byte nhưng sẽ movap.Vậy để giải quyết thì chỉ còn cách nhập ropchain vào trong buf luôn và stack pivot về đó để thực thi là xong 
 ## Solution
 ```c
