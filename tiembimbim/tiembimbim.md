@@ -80,14 +80,21 @@ int menu()
 Code của bài cũng không quá dài khá dễ đọc
 ## Bug
 Bug của bài khá dễ thấy khi v6 được nhập vào dưới dạng %lu nhưng v6 lại được khai báo ở dạng int64 và khi check điều kiện thì v6 cũng được ép kiểu thành int =>Integer overflow
-![alt text](image.png)
+
+<img width="871" height="244" alt="image" src="https://github.com/user-attachments/assets/33b89942-6ad3-48ca-baa3-1349528e89c5" />
+
 
 Dẫn tới dù nhập vào một số dương rất lớn nhưng khi ép kiểu có khả năng nó sẽ thành một số âm.Cụ thể `(2 mũ 63)-1` unsigned thì nó là số dương nhưng khi ép kiểu thành int thì nó sẽ thành -1
 ## How to solve
 Cơ chế bảo mật của bài
-![alt text](image-1.png)
+
+<img width="1184" height="248" alt="image" src="https://github.com/user-attachments/assets/854072ff-434c-4822-aafe-8fc395253dac" />
+
+
 Vì có integer overflow nên ta chỉ cần cho index âm vào chỗ got ở phía trước là có thể leak được libc rồi
- ![alt text](image-2.png)
+
+<img width="509" height="86" alt="image" src="https://github.com/user-attachments/assets/e41575a4-6493-4125-aeec-078d28d5b681" />
+
 
  Sau khi leak libc thì nếu ta để ý ta sẽ thấy 2 chi tiết quan trọng sau đầu tiên là partial relro nghĩa là ta có thể overwrite got,thứ 2 là `puts(note);`
  - Nếu nhạy bén ta sẽ thấy ngay nếu thay `puts` thành `system` rồi nhập chuỗi `/bin/sh` vào note là đã có thể thực thi `system('/bin/sh')` rồi
