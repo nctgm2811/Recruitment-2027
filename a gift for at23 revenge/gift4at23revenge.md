@@ -143,8 +143,9 @@ Dưới sự gợi ý của author thì em có tìm được thêm một cách n
 
 <img width="464" height="46" alt="image" src="https://github.com/user-attachments/assets/8d823c37-55ba-4373-9406-d09386d6ebff" />
 
-
 Một cách khá đơn giản nhưng không hiểu sao trong giải em lại không nhìn ra được
+## Flag
+KCSC{https://youtu.be/NbKCJtFkQ4s?si=LufblQNCOrBAUxwb}
 ## Kiến thức và bài học kinh nghiệm
 - Bài này thực sự rèn luyện cho em tính kiên nhẫn.Em đã phải ngồi mò rất lâu, khúc leak thì đơn giản nhưng đến lúc get shell dính cái vòng lặp vô hạn em đã phải ngồi thử rất nhiều chỗ từ binary cho đến stack nhưng vẫn vô vọng
 - Thực sự thì trong phòng thi em cực kỳ tâm lý mà còn là giải sắp ra nhưng không ra được nên cực kì mất bình tĩnh, adrenaline tăng cao dẫn tới cố gắng làm xong cho thật nhanh nhưng vì không đủ bình tĩnh để quan sát nên em dành gần nửa thời gian trong phòng thi chỉ để làm bài này
