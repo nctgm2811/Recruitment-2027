@@ -148,6 +148,8 @@ sla(b'lua chon> ',b'4')
 
 ia()
  ```
+ ## Flag
+ KCSC{Bimbim_Cua_Bimbim_Tom_Bimbim_Muc_Bimbim_Hanh_Snack_Que_Dau_Miu_Miu_Tam_Que_Cay_Bo_Mieng_Bi_Do_Rong_Bien}
  ## Kinh nghiệm và bài học rút ra
  - Bài đòi hỏi chúng ta phải có kiến thức về integer overflow thì mới nhìn ra được lỗi và biết được số nào khi từ unsigned sang int sẽ thành số âm thì mới giải được
  - Ngoài ra ta cần phải bình tĩnh quan sát thật kĩ vì `puts(note)` tuy rất rõ nhưng cũng vừa đủ nhỏ để che mắt chúng ta. 
